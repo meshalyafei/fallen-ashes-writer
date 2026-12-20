@@ -2,10 +2,10 @@
   --ui-font: 'Noto Naskh Arabic', 'Segoe UI', system-ui, sans-serif;
   --story-font: 'Amiri', 'Noto Naskh Arabic', serif;
   /* warm beige, taupe and beige-orange */
-  --bg: #e6d8c3; --board: #eee3d1; --surface: #f8f1e6; --surface2: #efe4d3;
-  --ink: #3a2e25; --muted: #8a7a69; --line: #dccbb3; --line-strong: #bfa98c;
-  --accent: #c87a45; --accent-ink: #fff;
-  --grid: #cdb99c; --minimap-mask: rgba(230, 216, 195, 0.7);
+  --bg: #d9c6aa; --board: #e4d3b9; --surface: #ecdcc2; --surface2: #e2cfb2;
+  --ink: #3a2a1e; --muted: #7d6a56; --line: #cfb999; --line-strong: #b39a78;
+  --accent: #c07038; --accent-ink: #2e1c0e;
+  --grid: #c4ab88; --minimap-mask: rgba(217, 198, 170, 0.75);
   --shadow: 0 1px 2px rgba(90, 65, 40, .08), 0 4px 14px rgba(90, 65, 40, .09);
   --shadow-lg: 0 10px 40px rgba(90, 65, 40, .18);
   --danger: #a8453a;
@@ -67,7 +67,7 @@ button { cursor: pointer; }
 .react-flow__controls-button { background: var(--surface); border-color: var(--line); color: var(--ink); fill: var(--ink); }
 .react-flow__controls-button:hover { background: var(--surface2); }
 .react-flow__controls-button svg { fill: currentColor; }
-.react-flow__minimap { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.react-flow__minimap { --xy-minimap-background-color: var(--surface2); background: var(--surface2); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 
 /* ---------- cards ---------- */
 .react-flow__node-card { font-family: var(--ui-font); }
@@ -210,3 +210,7 @@ textarea { resize: vertical; line-height: 1.8; }
 .snap { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
 
 @media (max-width: 900px) { .add-btn span, .tool-btn span { display: none; } }
+
+.react-flow__minimap svg { background: var(--surface2); }
+.react-flow__minimap-mask { fill: var(--minimap-mask); }
+.btn.primary, .seg button.on, .rt-btn.on { color: #fbf1e2; }
