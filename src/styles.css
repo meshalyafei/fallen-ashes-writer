@@ -1,23 +1,24 @@
 :root {
   --ui-font: 'Noto Naskh Arabic', 'Segoe UI', system-ui, sans-serif;
   --story-font: 'Amiri', 'Noto Naskh Arabic', serif;
-  --bg: #efe6d3; --board: #f3ebdb; --surface: #fbf7ee; --surface2: #f4ecdc;
-  --ink: #2b2118; --muted: #7d6c58; --line: #ddd0b8; --line-strong: #c9b896;
-  --accent: #9c4a1f; --accent-ink: #fff;
-  --grid: #d6c7a8; --minimap-mask: rgba(239, 230, 211, 0.7);
-  --shadow: 0 1px 2px rgba(60, 40, 20, .08), 0 4px 14px rgba(60, 40, 20, .08);
-  --shadow-lg: 0 10px 40px rgba(60, 40, 20, .18);
-  --danger: #a63d40;
+  /* warm beige, taupe and beige-orange */
+  --bg: #e6d8c3; --board: #eee3d1; --surface: #f8f1e6; --surface2: #efe4d3;
+  --ink: #3a2e25; --muted: #8a7a69; --line: #dccbb3; --line-strong: #bfa98c;
+  --accent: #c87a45; --accent-ink: #fff;
+  --grid: #cdb99c; --minimap-mask: rgba(230, 216, 195, 0.7);
+  --shadow: 0 1px 2px rgba(90, 65, 40, .08), 0 4px 14px rgba(90, 65, 40, .09);
+  --shadow-lg: 0 10px 40px rgba(90, 65, 40, .18);
+  --danger: #a8453a;
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #17130f; --board: #1c1814; --surface: #26211b; --surface2: #2e2820;
-  --ink: #ece3d2; --muted: #a8988a; --line: #3b332a; --line-strong: #54493c;
-  --accent: #d6914f; --accent-ink: #1a140e;
-  --grid: #3a3128; --minimap-mask: rgba(23, 19, 15, 0.7);
+  --bg: #26201b; --board: #2c251f; --surface: #3a322b; --surface2: #443a32;
+  --ink: #f0e6d8; --muted: #b5a593; --line: #54483d; --line-strong: #6e5f51;
+  --accent: #e0a070; --accent-ink: #2a1d12;
+  --grid: #4a3f35; --minimap-mask: rgba(38, 32, 27, 0.7);
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
-  --shadow-lg: 0 10px 40px rgba(0,0,0,.5);
-  --danger: #e0726f;
+  --shadow-lg: 0 10px 40px rgba(0,0,0,.45);
+  --danger: #e88a7d;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -54,7 +55,7 @@ button { cursor: pointer; }
 .menu-info { font-size: 12px; color: var(--muted); padding: 6px 10px; word-break: break-all; }
 
 .banner { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 14px; background: var(--surface2); border: 0; border-bottom: 1px solid var(--line); font-size: 14px; width: 100%; }
-.banner.warn { background: #f5dcb5; color: #5a3410; cursor: pointer; }
+.banner.warn { background: #f3d3b3; color: #5e3a1c; cursor: pointer; }
 [data-theme='dark'] .banner.warn { background: #4a3218; color: #f5dcb5; }
 .banner.warn .muted { color: inherit; opacity: .8; }
 
