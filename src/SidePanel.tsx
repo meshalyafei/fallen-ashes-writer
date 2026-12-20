@@ -3,6 +3,7 @@ import { useStore, CARD_COLORS, lineTypeName } from './store';
 import { useT } from './i18n';
 import { CardIcon, Icon } from './Icons';
 import RichEditor from './RichEditor';
+import Storyline from './Storyline';
 import type { Card, Link, Reality, Status } from './types';
 
 export default function SidePanel() {
@@ -87,8 +88,13 @@ function CardEditor({ card, full }: { card: Card; full: boolean }) {
                 if (f) up({ image: await resizeImage(f) });
               }} />
               {card.image && <button className="link-btn small" onClick={() => up({ image: undefined })}>{t('removePicture')}</button>}
-              <div className="field-label">{t('story')}</div>
-              <RichEditor docKey={card.id} value={card.story || ''} placeholder={t('storyPlaceholder')} onChange={(html) => useStore.getState().updateCard(card.id, { story: html })} />
+              <div className={full ? 'char-page' : ''}>
+                <div className="char-story">
+                  <div className="field-label">{t('story')}</div>
+                  <RichEditor docKey={card.id} value={card.story || ''} placeholder={t('storyPlaceholder')} onChange={(html) => useStore.getState().updateCard(card.id, { story: html })} />
+                </div>
+                <aside className="char-side"><Storyline charId={card.id} /></aside>
+              </div>
             </>
           )}
           {card.type === 'event' && <EventFields card={card} up={up} />}

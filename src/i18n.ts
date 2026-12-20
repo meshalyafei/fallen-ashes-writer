@@ -46,6 +46,15 @@ const ar = {
   bold: 'عريض', italic: 'مائل', h1: 'عنوان ١', h2: 'عنوان ٢', h3: 'عنوان ٣', paragraph: 'نص',
   cards: 'بطاقة', lines: 'خط',
   board: 'اللوحة', soon: 'قريباً',
+  timeline: 'الخط الزمني', map: 'الخريطة',
+  storyTime: 'زمن القصة', chapterOrder: 'ترتيب الفصول',
+  storyline: 'خط القصة', noStoryline: 'لا أحداث بعد. أضف هذه الشخصية إلى حدث (من بطاقة الحدث، أو بخط «يشارك في»).',
+  unplaced: 'بلا ترتيب', unplacedHint: 'اسحب الأحداث من هنا إلى الخط الزمني لإعطائها ترتيباً.',
+  dropHere: 'أفلت هنا', noCharacter: 'بلا شخصيات',
+  hideEmpty: 'إخفاء الشخصيات بلا أحداث',
+  timelineEmpty: 'لا أحداث بعد. أضف أحداثاً واربطها بالشخصيات.',
+  dragToReorder: 'اسحب الأحداث لتغيير ترتيبها',
+  meaning: 'ماذا يعني هذا الحدث للشخصية؟', noNumber: 'بلا رقم',
 };
 type Dict = typeof ar;
 const en: Dict = {
@@ -94,6 +103,15 @@ const en: Dict = {
   bold: 'Bold', italic: 'Italic', h1: 'Heading 1', h2: 'Heading 2', h3: 'Heading 3', paragraph: 'Text',
   cards: 'cards', lines: 'lines',
   board: 'Board', soon: 'soon',
+  timeline: 'Timeline', map: 'Map',
+  storyTime: 'Story time', chapterOrder: 'Chapter order',
+  storyline: 'Storyline', noStoryline: 'No events yet. Add this character to an event (from the event card, or with a “Takes part in” line).',
+  unplaced: 'No order yet', unplacedHint: 'Drag events from here into the timeline to give them an order.',
+  dropHere: 'Drop here', noCharacter: 'No characters',
+  hideEmpty: 'Hide characters with no events',
+  timelineEmpty: 'No events yet. Add events and connect them to characters.',
+  dragToReorder: 'Drag events to change their order',
+  meaning: 'What does this event mean for the character?', noNumber: 'no number',
 };
 export type TKey = keyof Dict;
 const dicts = { ar, en };

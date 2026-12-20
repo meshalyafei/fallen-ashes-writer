@@ -17,6 +17,7 @@ export interface Card {
   notes?: string;        // event
   chapter?: number | null;   // event: reading order
   storyOrder?: number | null; // event: world order
+  readOrder?: number | null;  // event: order inside its chapter
   timeLabel?: string;    // event: free text time
   mapX?: number | null;  // place (phase 3)
   mapY?: number | null;

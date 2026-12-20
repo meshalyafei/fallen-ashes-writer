@@ -50,6 +50,7 @@ export function normalizeDoc(raw: any): NovelDoc | null {
   return d;
 }
 
+export type View = 'board' | 'timeline';
 export type SaveStatus = 'saved' | 'saving' | 'browser' | 'error';
 export type Selection = { kind: 'card' | 'link'; id: string } | null;
 
@@ -64,6 +65,9 @@ interface State {
   fileName: string | null;
   needsReconnect: boolean;
   loaded: boolean;
+  view: View;
+  timeMode: 'story' | 'chapter';
+  hideEmptyLanes: boolean;
 
   set: (p: Partial<State>) => void;
   mutate: (fn: (d: NovelDoc) => NovelDoc) => void;
@@ -98,6 +102,9 @@ export const useStore = create<State>((set, get) => ({
   fileName: null,
   needsReconnect: false,
   loaded: false,
+  view: savedPrefs.view === 'timeline' ? 'timeline' : 'board',
+  timeMode: savedPrefs.timeMode === 'chapter' ? 'chapter' : 'story',
+  hideEmptyLanes: !!savedPrefs.hideEmptyLanes,
 
   set: (p) => set(p),
   mutate: (fn) => set((s) => ({ doc: fn(s.doc), rev: s.rev + 1 })),
@@ -152,7 +159,8 @@ export const useStore = create<State>((set, get) => ({
 }));
 
 useStore.subscribe((s, p) => {
-  if (s.lang !== p.lang || s.theme !== p.theme) localStorage.setItem('ashes-prefs', JSON.stringify({ lang: s.lang, theme: s.theme }));
+  if (s.lang !== p.lang || s.theme !== p.theme || s.view !== p.view || s.timeMode !== p.timeMode || s.hideEmptyLanes !== p.hideEmptyLanes)
+    localStorage.setItem('ashes-prefs', JSON.stringify({ lang: s.lang, theme: s.theme, view: s.view, timeMode: s.timeMode, hideEmptyLanes: s.hideEmptyLanes }));
 });
 
 export function lineTypeName(lt: LineType, t: (k: any) => string) {

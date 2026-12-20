@@ -3,6 +3,7 @@ import { ReactFlowProvider } from '@xyflow/react';
 import { useStore } from './store';
 import { useT } from './i18n';
 import Board from './Board';
+import Timeline from './Timeline';
 import Toolbar from './Toolbar';
 import SidePanel from './SidePanel';
 import FilterPanel from './FilterPanel';
@@ -13,6 +14,7 @@ export default function App() {
   const theme = useStore((s) => s.theme);
   const needsReconnect = useStore((s) => s.needsReconnect);
   const fileName = useStore((s) => s.fileName);
+  const view = useStore((s) => s.view);
   const t = useT();
   const [showFilters, setShowFilters] = useState(false);
   const [dismissFs, setDismissFs] = useState(false);
@@ -48,8 +50,8 @@ export default function App() {
           <div className="banner"><span>{t('noFsApi')}</span><button className="icon-btn" onClick={() => setDismissFs(true)}>×</button></div>
         )}
         <div className="main">
-          <Board />
-          {showFilters && <FilterPanel onClose={() => setShowFilters(false)} />}
+          {view === 'board' ? <Board /> : <Timeline />}
+          {showFilters && view === 'board' && <FilterPanel onClose={() => setShowFilters(false)} />}
           <SidePanel />
         </div>
       </div>

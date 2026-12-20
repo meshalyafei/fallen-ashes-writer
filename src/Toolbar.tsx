@@ -24,9 +24,14 @@ export default function Toolbar({ onToggleFilters, filtersOpen }: { onToggleFilt
   }, [menu]);
 
   const addAtCenter = (type: CardType) => {
-    const el = document.querySelector('.board') as HTMLElement;
-    const r = el.getBoundingClientRect();
-    const p = rf.screenToFlowPosition({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    const el = document.querySelector('.board') as HTMLElement | null;
+    let p = { x: 0, y: 0 };
+    if (el) {
+      const r = el.getBoundingClientRect();
+      p = rf.screenToFlowPosition({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    } else {
+      try { const vp = JSON.parse(localStorage.getItem('ashes-viewport') || 'null'); if (vp) p = { x: (innerWidth / 2 - vp.x) / vp.zoom, y: (innerHeight / 2 - vp.y) / vp.zoom }; } catch { /* ignore */ }
+    }
     const spot = freeSpot(p.x - 115, p.y - 45, useStore.getState().doc.cards);
     const id = s.addCard(type, spot.x, spot.y);
     s.set({ selection: { kind: 'card', id } });
@@ -40,6 +45,11 @@ export default function Toolbar({ onToggleFilters, filtersOpen }: { onToggleFilt
         <div className="brand-title">{t('appTitle')}</div>
         <div className="brand-sub">{t('appSub')}</div>
       </div>
+      <div className="view-switch">
+        <button className={s.view === 'board' ? 'on' : ''} onClick={() => s.set({ view: 'board' })}>{t('board')}</button>
+        <button className={s.view === 'timeline' ? 'on' : ''} onClick={() => s.set({ view: 'timeline' })}>{t('timeline')}</button>
+        <button disabled title={t('soon')}>{t('map')}</button>
+      </div>
       <div className="add-group">
         {CARD_TYPES.map((ct) => (
           <button key={ct} className={`add-btn add-${ct}`} onClick={() => addAtCenter(ct)} title={t(newKey[ct])}>
@@ -51,7 +61,7 @@ export default function Toolbar({ onToggleFilters, filtersOpen }: { onToggleFilt
       <span className={`save-status st-${s.saveStatus}`} title={s.fileName ? `${t('fileLinked')} ${s.fileName}` : ''}>
         <span className="dot" /> {statusText}
       </span>
-      <button className={`tool-btn ${filtersOpen ? 'on' : ''}`} onClick={onToggleFilters}><Icon.filter /> <span>{t('filters')}</span></button>
+      {s.view === 'board' && <button className={`tool-btn ${filtersOpen ? 'on' : ''}`} onClick={onToggleFilters}><Icon.filter /> <span>{t('filters')}</span></button>}
       <div className="menu-wrap" ref={menuRef}>
         <button className="tool-btn" onClick={() => setMenu((v) => !v)}><Icon.file /> <span>{t('file')}</span></button>
         {menu && (

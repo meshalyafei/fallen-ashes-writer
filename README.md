@@ -26,7 +26,7 @@ Only the encrypted page is published. Without the password it cannot be opened.
 ## Phases
 
 1. Board, cards, lines, filters, auto-save, backup ✅
-2. Character page and timeline
+2. Character page and timeline ✅
 3. Map view
 4. Search and Word (DOCX) export
 
