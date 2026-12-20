@@ -48,7 +48,7 @@ export default function Toolbar({ onToggleFilters, filtersOpen }: { onToggleFilt
       <div className="view-switch">
         <button className={s.view === 'board' ? 'on' : ''} onClick={() => s.set({ view: 'board' })}>{t('board')}</button>
         <button className={s.view === 'timeline' ? 'on' : ''} onClick={() => s.set({ view: 'timeline' })}>{t('timeline')}</button>
-        <button disabled title={t('soon')}>{t('map')}</button>
+        <button className={s.view === 'map' ? 'on' : ''} onClick={() => s.set({ view: 'map' })}>{t('map')}</button>
       </div>
       <div className="add-group">
         {CARD_TYPES.map((ct) => (

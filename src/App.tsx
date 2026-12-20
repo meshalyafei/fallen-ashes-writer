@@ -4,6 +4,7 @@ import { useStore } from './store';
 import { useT } from './i18n';
 import Board from './Board';
 import Timeline from './Timeline';
+import MapView from './MapView';
 import Toolbar from './Toolbar';
 import SidePanel from './SidePanel';
 import FilterPanel from './FilterPanel';
@@ -50,7 +51,7 @@ export default function App() {
           <div className="banner"><span>{t('noFsApi')}</span><button className="icon-btn" onClick={() => setDismissFs(true)}>×</button></div>
         )}
         <div className="main">
-          {view === 'board' ? <Board /> : <Timeline />}
+          {view === 'board' ? <Board /> : view === 'timeline' ? <Timeline /> : <MapView />}
           {showFilters && view === 'board' && <FilterPanel onClose={() => setShowFilters(false)} />}
           <SidePanel />
         </div>

@@ -97,7 +97,8 @@ export async function addSnapshot(reason: string) {
   const { doc, rev } = useStore.getState();
   if (!doc.cards.length) return;
   lastSnapRev = rev;
-  const snap: Snapshot = { id: uid(), at: Date.now(), reason, doc: serialize(doc), cards: doc.cards.length, links: doc.links.length };
+  const light = doc.map ? { ...doc, map: { ...doc.map, image: '' } } : doc;
+  const snap: Snapshot = { id: uid(), at: Date.now(), reason, doc: serialize(light), cards: doc.cards.length, links: doc.links.length };
   await tx('snapshots', 'readwrite', (s) => { s.put(snap); });
   const all = await listSnapshots();
   const extra = all.slice(60);
@@ -110,6 +111,8 @@ export async function listSnapshots(): Promise<Snapshot[]> {
 export async function restoreSnapshot(snap: Snapshot) {
   const d = normalizeDoc(JSON.parse(snap.doc));
   if (!d) return;
+  const cur = useStore.getState().doc.map;
+  if (d.map && !d.map.image) d.map = cur;
   await addSnapshot('before-restore');
   useStore.getState().replaceDoc(d);
 }

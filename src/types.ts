@@ -19,8 +19,8 @@ export interface Card {
   storyOrder?: number | null; // event: world order
   readOrder?: number | null;  // event: order inside its chapter
   timeLabel?: string;    // event: free text time
-  mapX?: number | null;  // place (phase 3)
-  mapY?: number | null;
+  mapX?: number | null;  // place: position on the map, 0..1 of the image width
+  mapY?: number | null;  // 0..1 of the image height
   created: number;
   updated: number;
 }
@@ -59,6 +59,7 @@ export interface NovelDoc {
   lineTypes: LineType[];
   filters: Filters;
   viewport?: { x: number; y: number; zoom: number };
+  map?: { image: string; w: number; h: number; name?: string };
 }
 
 export const CARD_TYPES: CardType[] = ['character', 'event', 'place', 'thing'];

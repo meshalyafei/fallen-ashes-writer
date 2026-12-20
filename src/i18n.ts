@@ -55,6 +55,13 @@ const ar = {
   timelineEmpty: 'لا أحداث بعد. أضف أحداثاً واربطها بالشخصيات.',
   dragToReorder: 'اسحب الأحداث لتغيير ترتيبها',
   meaning: 'ماذا يعني هذا الحدث للشخصية؟', noNumber: 'بلا رقم',
+  uploadMap: 'رفع صورة الخريطة', replaceMap: 'تغيير الخريطة', removeMap: 'إزالة الخريطة', confirmRemoveMap: 'إزالة صورة الخريطة؟ (تبقى مواقع الأماكن محفوظة)',
+  mapEmpty: 'ارفع صورة خريطة عالمك (PNG أو JPG أو SVG). ستبقى محفوظة مع عملك.',
+  placesOffMap: 'أماكن ليست على الخريطة', allPlaced: 'كل الأماكن على الخريطة.', noPlaces: 'لا أماكن بعد. أضف بطاقة «مكان».',
+  clickToPlace: 'انقر على الخريطة لوضع', placeHint: 'اختر مكاناً ثم انقر على الخريطة. اسحب الدبوس لتحريكه.',
+  journeys: 'رحلات الشخصيات', journeysHint: 'المسار يمر بأماكن أحداث الشخصية بالترتيب. الخط المتقطع = خيال أو ذكرى.',
+  fit: 'ملاءمة', onMap: 'على الخريطة', notOnMap: 'ليس على الخريطة بعد', showOnMap: 'اعرض على الخريطة', removeFromMap: 'إزالة من الخريطة',
+  eventsHere: 'أحداث هنا', mapTooBig: 'الصورة كبيرة جداً (أكثر من ٤٠ ميغابايت).',
 };
 type Dict = typeof ar;
 const en: Dict = {
@@ -112,6 +119,13 @@ const en: Dict = {
   timelineEmpty: 'No events yet. Add events and connect them to characters.',
   dragToReorder: 'Drag events to change their order',
   meaning: 'What does this event mean for the character?', noNumber: 'no number',
+  uploadMap: 'Upload map image', replaceMap: 'Change map', removeMap: 'Remove map', confirmRemoveMap: 'Remove the map image? (Place positions are kept.)',
+  mapEmpty: 'Upload your world map image (PNG, JPG or SVG). It is saved with your work.',
+  placesOffMap: 'Places not on the map', allPlaced: 'All places are on the map.', noPlaces: 'No places yet. Add a “Place” card.',
+  clickToPlace: 'Click on the map to place', placeHint: 'Choose a place, then click on the map. Drag a pin to move it.',
+  journeys: 'Character journeys', journeysHint: 'The path goes through the places of the character’s events, in order. Dashed = fantasy or memory.',
+  fit: 'Fit', onMap: 'On the map', notOnMap: 'Not on the map yet', showOnMap: 'Show on map', removeFromMap: 'Remove from map',
+  eventsHere: 'events here', mapTooBig: 'The image is too big (over 40 MB).',
 };
 export type TKey = keyof Dict;
 const dicts = { ar, en };

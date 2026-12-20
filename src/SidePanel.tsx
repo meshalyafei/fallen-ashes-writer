@@ -105,7 +105,14 @@ function CardEditor({ card, full }: { card: Card; full: boolean }) {
             </>
           )}
           {card.type === 'place' && (
-            <><div className="field-label">{t('mapPos')}</div><p className="muted small">{t('mapLater')}</p></>
+            <>
+              <div className="field-label">{t('mapPos')}</div>
+              <div className="map-pos">
+                <span className={card.mapX != null ? 'ok' : 'muted'}>{card.mapX != null ? `⌖ ${t('onMap')}` : t('notOnMap')}</span>
+                <button className="link-btn small" onClick={() => st.set({ view: 'map' })}>{t('showOnMap')}</button>
+                {card.mapX != null && <button className="link-btn small" onClick={() => up({ mapX: null, mapY: null })}>{t('removeFromMap')}</button>}
+              </div>
+            </>
           )}
           <Connections cardId={card.id} />
           <div className="danger-zone">

@@ -27,7 +27,7 @@ Only the encrypted page is published. Without the password it cannot be opened.
 
 1. Board, cards, lines, filters, auto-save, backup ✅
 2. Character page and timeline ✅
-3. Map view
+3. Map view ✅
 4. Search and Word (DOCX) export
 
 Your story is never stored in this repository. It lives in the save file you choose inside the app.

@@ -47,10 +47,11 @@ export function normalizeDoc(raw: any): NovelDoc | null {
   }
   d.filters = f;
   if (raw.viewport) d.viewport = raw.viewport;
+  if (raw.map && typeof raw.map.image === 'string') d.map = { image: raw.map.image, w: Number(raw.map.w) || 1000, h: Number(raw.map.h) || 1000, name: raw.map.name };
   return d;
 }
 
-export type View = 'board' | 'timeline';
+export type View = 'board' | 'timeline' | 'map';
 export type SaveStatus = 'saved' | 'saving' | 'browser' | 'error';
 export type Selection = { kind: 'card' | 'link'; id: string } | null;
 
@@ -68,6 +69,7 @@ interface State {
   view: View;
   timeMode: 'story' | 'chapter';
   hideEmptyLanes: boolean;
+  journeys: string[];
 
   set: (p: Partial<State>) => void;
   mutate: (fn: (d: NovelDoc) => NovelDoc) => void;
@@ -102,9 +104,10 @@ export const useStore = create<State>((set, get) => ({
   fileName: null,
   needsReconnect: false,
   loaded: false,
-  view: savedPrefs.view === 'timeline' ? 'timeline' : 'board',
+  view: ['timeline', 'map'].includes(savedPrefs.view) ? savedPrefs.view : 'board',
   timeMode: savedPrefs.timeMode === 'chapter' ? 'chapter' : 'story',
   hideEmptyLanes: !!savedPrefs.hideEmptyLanes,
+  journeys: Array.isArray(savedPrefs.journeys) ? savedPrefs.journeys : [],
 
   set: (p) => set(p),
   mutate: (fn) => set((s) => ({ doc: fn(s.doc), rev: s.rev + 1 })),
@@ -159,8 +162,8 @@ export const useStore = create<State>((set, get) => ({
 }));
 
 useStore.subscribe((s, p) => {
-  if (s.lang !== p.lang || s.theme !== p.theme || s.view !== p.view || s.timeMode !== p.timeMode || s.hideEmptyLanes !== p.hideEmptyLanes)
-    localStorage.setItem('ashes-prefs', JSON.stringify({ lang: s.lang, theme: s.theme, view: s.view, timeMode: s.timeMode, hideEmptyLanes: s.hideEmptyLanes }));
+  if (s.lang !== p.lang || s.theme !== p.theme || s.view !== p.view || s.timeMode !== p.timeMode || s.hideEmptyLanes !== p.hideEmptyLanes || s.journeys !== p.journeys)
+    localStorage.setItem('ashes-prefs', JSON.stringify({ lang: s.lang, theme: s.theme, view: s.view, timeMode: s.timeMode, hideEmptyLanes: s.hideEmptyLanes, journeys: s.journeys }));
 });
 
 export function lineTypeName(lt: LineType, t: (k: any) => string) {
