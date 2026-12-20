@@ -35,6 +35,9 @@
   const ub = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const bu = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
   async function open(key) {
+    // Replace the page only after this lock page has fully loaded,
+    // otherwise the browser adds the app next to the lock form.
+    if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub(IV) }, key, ub(DATA));
     const html = new TextDecoder().decode(plain);
     document.open(); document.write(html); document.close();
