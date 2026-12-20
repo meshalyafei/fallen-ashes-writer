@@ -51,6 +51,7 @@ export default function MapView() {
   const [vp, setVp] = useState<VP>({ x: 0, y: 0, k: 1 });
   const [size, setSize] = useState({ w: 800, h: 600 });
   const [placing, setPlacing] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const [dragPin, setDragPin] = useState<{ id: string; fx: number; fy: number } | null>(null);
   const pan = useRef<{ sx: number; sy: number; x: number; y: number; moved: boolean } | null>(null);
 
@@ -127,7 +128,12 @@ export default function MapView() {
   const upload = async (f?: File) => {
     if (!f) return;
     if (f.size > 40 * 1024 * 1024) { alert(t('mapTooBig')); return; }
-    const m = await readImage(f);
+    const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+    let m;
+    try {
+      setBusy(true);
+      m = isPdf ? await (await import('./pdfMap')).pdfToImage(f) : await readImage(f);
+    } catch (e) { console.error(e); alert(t('mapFailed')); return; } finally { setBusy(false); }
     useStore.getState().mutate((d) => ({ ...d, map: { ...m, name: f.name } }));
   };
 
@@ -146,9 +152,9 @@ export default function MapView() {
     <div className="mapview">
       <aside className="map-side" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         <div className="ms-sec">
-          <button className="btn primary wide" onClick={() => fileRef.current?.click()}>{map ? t('replaceMap') : t('uploadMap')}</button>
+          <button className="btn primary wide" disabled={busy} onClick={() => fileRef.current?.click()}>{busy ? t('mapLoading') : map ? t('replaceMap') : t('uploadMap')}</button>
           {map && <button className="link-btn small" onClick={() => { if (confirm(t('confirmRemoveMap'))) useStore.getState().mutate((d) => { const n = { ...d }; delete n.map; return n; }); }}>{t('removeMap')}</button>}
-          <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; upload(f); }} />
+          <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg,application/pdf,.pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; upload(f); }} />
         </div>
         <div className="ms-sec">
           <div className="field-label">{t('placesOffMap')} <span className="muted">({offMap.length})</span></div>
@@ -187,7 +193,7 @@ export default function MapView() {
       {!map ? (
         <div className="map-empty">
           <p>{t('mapEmpty')}</p>
-          <button className="btn primary" onClick={() => fileRef.current?.click()}>{t('uploadMap')}</button>
+          <button className="btn primary" disabled={busy} onClick={() => fileRef.current?.click()}>{busy ? t('mapLoading') : t('uploadMap')}</button>
         </div>
       ) : (
         <div ref={wrap} className={`map-wrap ${placing ? 'placing' : ''}`} dir="ltr"
