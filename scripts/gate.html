@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>بين الصَّديعِ والغَسَق</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #efe6d3; color: #2b2118; font: 16px/1.6 'Segoe UI', Tahoma, sans-serif; }
+  @media (prefers-color-scheme: dark) { body { background: #17130f; color: #ece3d2; } form { background: #26211b !important; border-color: #3b332a !important; } input[type=password] { background: #2e2820 !important; border-color: #54493c !important; } }
+  form { background: #fbf7ee; border: 1px solid #ddd0b8; border-radius: 14px; padding: 28px 30px; width: min(360px, 90vw); box-shadow: 0 10px 40px rgba(60,40,20,.15); display: flex; flex-direction: column; gap: 12px; }
+  h1 { margin: 0; font-size: 24px; color: #9c4a1f; font-family: 'Traditional Arabic', 'Amiri', serif; }
+  p { margin: 0; opacity: .75; font-size: 14px; }
+  input[type=password] { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid #ddd0b8; background: #f4ecdc; color: inherit; }
+  button { font: inherit; padding: 10px; border-radius: 8px; border: 0; background: #9c4a1f; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  label { font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .err { color: #c0392b; font-size: 14px; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>بين الصَّديعِ والغَسَق</h1>
+  <p>أدخل كلمة المرور · Enter the password</p>
+  <input id="pw" type="password" autocomplete="current-password" autofocus>
+  <label><input id="rem" type="checkbox" checked> تذكّرني على هذا الجهاز · Remember me</label>
+  <button id="go">دخول · Open</button>
+  <div class="err" id="err"></div>
+</form>
+<script>
+(() => {
+  const SALT = '__SALT__', IV = '__IV__', ITER = __ITER__, DATA = '__DATA__';
+  const KEY = 'ashes-site-key';
+  const ub = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const bu = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+  async function open(key) {
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub(IV) }, key, ub(DATA));
+    const html = new TextDecoder().decode(plain);
+    document.open(); document.write(html); document.close();
+  }
+  async function fromSaved() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      const key = await crypto.subtle.importKey('raw', ub(raw), 'AES-GCM', false, ['decrypt']);
+      await open(key);
+    } catch (e) { localStorage.removeItem(KEY); }
+  }
+  document.getElementById('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('go'), err = document.getElementById('err');
+    btn.disabled = true; err.textContent = '…';
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(document.getElementById('pw').value), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: ub(SALT), iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+      await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub(IV) }, key, ub(DATA));
+      if (document.getElementById('rem').checked) {
+        localStorage.setItem(KEY, bu(await crypto.subtle.exportKey('raw', key)));
+      }
+      await open(key);
+    } catch (x) {
+      err.textContent = 'كلمة المرور غير صحيحة · Wrong password';
+      btn.disabled = false;
+    }
+  });
+  fromSaved();
+})();
+</script>
+</body>
+</html>

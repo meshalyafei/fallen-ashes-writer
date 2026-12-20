@@ -13,6 +13,16 @@ npx vite build
 
 The app is `dist/index.html`. Open it by double-clicking.
 
+## Web link (password locked)
+
+The web version is built, encrypted with a password (AES-GCM, PBKDF2), and pushed to the `gh-pages` branch:
+
+```
+SITE_PASSWORD='...' scripts/deploy.sh
+```
+
+Only the encrypted page is published. Without the password it cannot be opened.
+
 ## Phases
 
 1. Board, cards, lines, filters, auto-save, backup ✅
